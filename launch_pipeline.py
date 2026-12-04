@@ -994,8 +994,7 @@ def salmon(sample, toml_config, done):
 def samtools(sample, toml_config, done):
     tool = "Samtools"
 
-    cores = 3
-    cpu = 4
+    cpu = 3
 
     if toml_config["general"]["sequencing"] == "rna":
         time_allocated = "00-11:00"
@@ -1017,10 +1016,10 @@ def samtools(sample, toml_config, done):
     stats = slurm_tmp + "/" + sample + "_stats.txt"
 
     # Sort by coordinate
-    command_str1 = f"samtools sort --threads {cores} -m 4G -o {bamCoord} {inBAM}"
+    command_str1 = f"samtools sort --threads {cpu} -m 4G -o {bamCoord} {inBAM}"
 
     # Index bam sorted by coordinates
-    command_str2 = f"samtools index --threads {cores} {bamCoord}"
+    command_str2 = f"samtools index --threads {cpu} {bamCoord}"
 
     # alignment stats
     command_str3 = f"samtools stats {bamCoord} | grep ^SN | cut -f 2- > {stats}"
@@ -1152,7 +1151,7 @@ def markduplicates(sample, toml_config, done):
     cpu = "4"
     if toml_config["general"]["sequencing"] == "genome":
         time_allocated = "00-06:00"
-        mem = "48"
+        mem = "16"
     else:
         time_allocated = "00-03:00"
         mem = "16"
@@ -1363,7 +1362,7 @@ def bcftools(sample, toml_config, done):
     tool = "BCFtools"
 
     cpu = "1"
-    mem = "4"
+    mem = "2"
     if toml_config["general"]["sequencing"] == "genome":
         time_allocated = "00-06:00"
     else:
@@ -1433,9 +1432,9 @@ def freebayes(sample, toml_config, done):
     tool = "FreeBayes"
 
     cpu = "8"
-    mem = "64"
+    mem = "60"
     if toml_config["general"]["sequencing"] == "genome":
-        time_allocated = "0-11:00"
+        time_allocated = "0-06:00"
     else:
         time_allocated = "00-06:00"
 
@@ -1500,11 +1499,11 @@ def vep(sample, toml_config, done):
     if toml_config["general"]["sequencing"] == "genome":
         time_allocated = "00-06:00"
         cpu = "3"
-        mem = "20"
+        mem = "15"
     else:
         time_allocated = "00-03:00"
-        cpu = "1"
-        mem = "10"
+        cpu = "3"
+        mem = "15"
     env = "module load StdEnv/2023 apptainer/1.3.5 bcftools/1.22"
 
     output = toml_config["general"]["output"] + "/" + sample + "/Variants/"
@@ -1600,8 +1599,8 @@ def openCravat(sample, toml_config, done):
     tool = "openCravat"
 
     if toml_config["general"]["sequencing"] == "genome":
-        mem = "80"
-        cpu = "4"
+        mem = "96"
+        cpu = "1"
         time_allocated = "00-23:00"
     elif toml_config["general"]["sequencing"] == "exome":
         mem = "64"
