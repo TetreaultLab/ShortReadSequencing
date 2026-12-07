@@ -1806,7 +1806,7 @@ def cleanup(sample, toml_config, done):
 
     cpu = "1"
     mem = "4"
-    time_allocated = "00-01:00"
+    time_allocated = "00-03:00"
 
     # MultiQC
     env = "module load StdEnv/2023 python/3.11.5 apptainer/1.3.5"
