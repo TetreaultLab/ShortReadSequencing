@@ -813,7 +813,7 @@ def bwa(sample, toml_config, done):
         time_allocated = "00-06:00"
         mem = "32"
     else:
-        time_allocated = "01-11:00"
+        time_allocated = "00-23:00"
         mem = "64"
     env = "module load StdEnv/2023 bwa-mem2/2.2.1 samtools/1.22.1"
 
@@ -994,7 +994,7 @@ def salmon(sample, toml_config, done):
 def samtools(sample, toml_config, done):
     tool = "Samtools"
 
-    cpu = 3
+    cpu = 2
 
     if toml_config["general"]["sequencing"] == "rna":
         time_allocated = "00-11:00"
@@ -1003,7 +1003,7 @@ def samtools(sample, toml_config, done):
         time_allocated = "00-11:00"
         mem = "32"
     else:
-        time_allocated = "00-23:00"
+        time_allocated = "00-11:00"
         mem = "32"
     env = "module load StdEnv/2023 samtools/1.22.1"
 
@@ -1148,7 +1148,7 @@ def bamqc(sample, toml_config, done):
 def markduplicates(sample, toml_config, done):
     tool = "MarkDuplicates"
 
-    cpu = "4"
+    cpu = "1"
     if toml_config["general"]["sequencing"] == "genome":
         time_allocated = "00-06:00"
         mem = "16"
@@ -1362,9 +1362,9 @@ def bcftools(sample, toml_config, done):
     tool = "BCFtools"
 
     cpu = "1"
-    mem = "2"
+    mem = "1"
     if toml_config["general"]["sequencing"] == "genome":
-        time_allocated = "00-06:00"
+        time_allocated = "00-11:00"
     else:
         time_allocated = "00-06:00"
     env = "module load StdEnv/2023 bcftools/1.22"
