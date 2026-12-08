@@ -174,9 +174,10 @@ def main():
             function_queue.append(bamqc)
 
         # MarkDuplicates
-        f.write("\n>>> MarkDuplicates: GATK (4.6.1.0) & Picard (v3.0.0)")
-        if "MarkDuplicates" not in done:
-            function_queue.append(markduplicates)
+        if toml_config["general"]["sequencing"] == "rna":
+            f.write("\n>>> MarkDuplicates: GATK (4.6.1.0) & Picard (v3.0.0)")
+            if "MarkDuplicates" not in done:
+                function_queue.append(markduplicates)
 
         # Quantification
         if toml_config["general"]["quantification"] == "True":
