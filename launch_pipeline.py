@@ -1391,7 +1391,7 @@ def bcftools(sample, toml_config, done):
         subprocess.run(["echo", sample], stdout=sample_file)
 
     command_str = (
-        f"bcftools mpileup --threads {cpu} -d 1000000 --max-idepth 1000000 -Ou -f {ref} {input} | "
+        f"bcftools mpileup --threads {cpu} -a FORMAT/DP -d 1000000 --max-idepth 1000000 -Ou -f {ref} {input} | "
         f"bcftools call --threads {cpu} -m -v -Ou | "
         f"bcftools reheader --samples {toml_config['general']['output']}/{sample}/sample.txt | "
         f"bcftools norm -f {ref} -m -any -Ou | "
