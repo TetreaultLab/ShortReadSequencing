@@ -1395,7 +1395,7 @@ def bcftools(sample, toml_config, done):
         f"bcftools call --threads {cpu} -m -v -Ou | "
         f"bcftools reheader --samples {toml_config['general']['output']}/{sample}/sample.txt | "
         f"bcftools norm -f {ref} -m -any -Ou | "
-        f"bcftools filter -i 'QUAL >= 10 && INFO/DP >= 5' -Oz -o {slurm_tmp}{sample}_bcftools.vcf.gz && "
+        f"bcftools filter -i 'QUAL >= 10 && FORMAT/DP >= 5' -Oz -o {slurm_tmp}{sample}_bcftools.vcf.gz && "
         f"tabix -p vcf {slurm_tmp}{sample}_bcftools.vcf.gz"
     )
 
@@ -1460,7 +1460,7 @@ def freebayes(sample, toml_config, done):
         f"freebayes-parallel <(fasta_generate_regions.py {ref}.fai 100000) 8 -f {ref} {input} | "
         f"bcftools reheader --samples {toml_config['general']['output']}/{sample}/sample.txt | "
         f"bcftools norm -f {ref} -m -any -Ou | "
-        f"bcftools filter -i 'QUAL >= 10 && INFO/DP >= 5' -Oz -o {slurm_tmp}{sample}_freebayes.vcf.gz && "
+        f"bcftools filter -i 'QUAL >= 10 && FORMAT/DP >= 5' -Oz -o {slurm_tmp}{sample}_freebayes.vcf.gz && "
         f"tabix -p vcf {slurm_tmp}{sample}_freebayes.vcf.gz"
     )
 
@@ -1514,7 +1514,7 @@ def vep(sample, toml_config, done):
 
     filter_str = (
         f"bcftools concat --threads 8 --allow-overlaps --rm-dups exact {output}{sample}_bcftools.vcf.gz {output}{sample}_freebayes.vcf.gz | "
-        f"bcftools filter -i 'QUAL >= 10 && AC>0' -o {vcf}"
+        f"bcftools filter -i 'AC>0' -o {vcf}"
     )
 
     vep_cmd = [
