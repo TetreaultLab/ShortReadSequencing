@@ -551,7 +551,7 @@ def fastp(sample, toml_config, done):
     tool = "fastp"
 
     if toml_config["general"]["sequencing"] == "genome":
-        cpu = "3"
+        cpu = "2"
     else:
         cpu = "2"
 
