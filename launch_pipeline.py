@@ -551,9 +551,9 @@ def fastp(sample, toml_config, done):
     tool = "fastp"
 
     if toml_config["general"]["sequencing"] == "genome":
-        cpu = "4"
+        cpu = "3"
     else:
-        cpu = "4"
+        cpu = "2"
 
     mem = "8"
     time_allocated = "00-03:00"
@@ -809,13 +809,13 @@ def star(sample, toml_config, done):
 def bwa(sample, toml_config, done):
     tool = "BWA-MEM2"
 
-    cpu = "4"
+    cpu = "3"
     if toml_config["general"]["sequencing"] == "exome":
         time_allocated = "00-06:00"
         mem = "32"
     else:
         time_allocated = "00-23:00"
-        mem = "64"
+        mem = "60"
     env = "module load StdEnv/2023 bwa-mem2/2.2.1 samtools/1.22.1"
 
     output = toml_config["general"]["output"] + "/" + sample + "/Aligned"
@@ -1433,7 +1433,7 @@ def freebayes(sample, toml_config, done):
     tool = "FreeBayes"
 
     cpu = "8"
-    mem = "60"
+    mem = "48"
     if toml_config["general"]["sequencing"] == "genome":
         time_allocated = "0-06:00"
     else:
