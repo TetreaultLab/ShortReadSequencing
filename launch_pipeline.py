@@ -1554,6 +1554,7 @@ def vep(sample, toml_config, done):
         "--appris",
         "--tsl",
         "--pick",
+        "--pick_order rank,mane_select,canonical,appris,tsl,biotype,ccds,length",
         "--fork",
         cpu,
     ]
